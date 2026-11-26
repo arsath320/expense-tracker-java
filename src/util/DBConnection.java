@@ -10,7 +10,7 @@ public class DBConnection {
         try {
             String url="jdbc:mysql://localhost:3306/expense_tracker";
             String username="root";
-            String password="";
+            String password=System.getenv("DB_Password");
 
             connection=DriverManager.getConnection(url, username, password);
 

@@ -4,6 +4,8 @@ import java.util.Scanner;
 import java.sql.Date;
 import model.Transaction;
 import dao.TransactionDAO;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 
 public class Main{
@@ -37,19 +39,49 @@ public class Main{
         System.out.println("Enter Category ID: ");
         int categoryId=sc.nextInt();
 
-        System.out.println("Enter Amount: ");
-        double amount=sc.nextDouble();
+        double amount;
+        while (true) {
+            System.out.println("Enter Amount: ");
 
-        System.out.println("Enter Type (INCOME/EXPENSE): ");
-        String type=sc.next();
-        
+            if (sc.hasNextDouble()) {
+                amount = sc.nextDouble();
+                if (amount > 0) {
+                    break;
+                } else {
+                    System.out.println("Amount must be greater than zero!");
+                }
+            } else {
+                System.out.println("Please enter a valid number!");
+                sc.next();
+            }
+        }
+        String type;
+        while (true) {
+            System.out.println("Enter Type (INCOME/EXPENSE): ");
+            type = sc.next().toUpperCase();
+
+            if (type.equals("INCOME") || type.equals("EXPENSE")) {
+                break;
+            } else {
+                System.out.println("Invalid type! Enter INCOME or EXPENSE.");
+            }
+        }
         sc.nextLine();
 
         System.out.println("Enter Description: ");
         String description=sc.nextLine();
 
-        System.out.println("Enter Date (yyyy-mm-dd):");
-        String date=sc.nextLine();
+        String date;
+        while (true) {
+            System.out.println("Enter Date (yyyy-mm-dd):");
+            date = sc.nextLine();
+            try {
+                LocalDate.parse(date);
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date! Please enter yyyy-MM-dd.");
+            }
+        }
 
         Transaction transaction = new Transaction(
          userId,
